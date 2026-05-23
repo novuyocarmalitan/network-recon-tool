@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recon Report — 127.0.0.1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;600;800&display=swap');
+
+  :root {
+    --bg:       #0a0c10;
+    --surface:  #111520;
+    --border:   #1e2a3a;
+    --accent:   #00e5ff;
+    --accent2:  #ff6b35;
+    --green:    #39ff14;
+    --text:     #c8d8e8;
+    --dim:      #4a6070;
+    --red:      #ff4466;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+    padding: 2rem;
+    min-height: 100vh;
+  }
+
+  /* scanline overlay */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0,229,255,.015) 2px, rgba(0,229,255,.015) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  header {
+    border-left: 4px solid var(--accent);
+    padding-left: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  header h1 {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .15em;
+  }
+
+  header .meta {
+    font-size: .75rem;
+    color: var(--dim);
+    margin-top: .4rem;
+    line-height: 1.8;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    padding: 1.2rem 1.4rem;
+    border-radius: 2px;
+  }
+
+  .card .label {
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--dim);
+    margin-bottom: .4rem;
+  }
+
+  .card .value {
+    font-size: 1.25rem;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .card.warn .value { color: var(--accent2); }
+  .card.danger .value { color: var(--red); }
+
+  h2 {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: .5rem;
+    margin-bottom: 1rem;
+  }
+
+  section { margin-bottom: 2.5rem; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .82rem;
+  }
+
+  thead tr {
+    background: var(--surface);
+    color: var(--dim);
+    font-size: .65rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+  }
+
+  thead th { padding: .55rem .9rem; text-align: left; font-weight: normal; }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+
+  tbody tr:hover { background: rgba(0,229,255,.04); }
+
+  tbody td { padding: .55rem .9rem; vertical-align: top; }
+
+  .port-num { color: var(--accent); font-weight: bold; }
+
+  .state-open {
+    color: var(--green);
+    font-size: .7rem;
+    background: rgba(57,255,20,.08);
+    border: 1px solid rgba(57,255,20,.2);
+    padding: .15rem .5rem;
+    border-radius: 2px;
+  }
+
+  .service { color: var(--accent2); }
+
+  .banner {
+    color: var(--dim);
+    font-size: .75rem;
+    word-break: break-all;
+  }
+
+  .risk-high   { color: var(--red); }
+  .risk-medium { color: var(--accent2); }
+  .risk-low    { color: var(--green); }
+
+  .tag {
+    display: inline-block;
+    font-size: .65rem;
+    padding: .15rem .45rem;
+    border-radius: 2px;
+    margin: .1rem;
+    background: rgba(0,229,255,.07);
+    border: 1px solid rgba(0,229,255,.15);
+    color: var(--accent);
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .68rem;
+    color: var(--dim);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>&#x25A3; Recon Report</h1>
+  <div class="meta">
+    Target: <strong style="color:var(--text)">127.0.0.1</strong> &nbsp;|&nbsp;
+    IP: <strong style="color:var(--text)">127.0.0.1</strong> &nbsp;|&nbsp;
+    Hostname: <strong style="color:var(--text)">localhost</strong><br>
+    OS Guess: <strong style="color:var(--text)">Unknown</strong> &nbsp;|&nbsp;
+    Scan Duration: <strong style="color:var(--text)">0.0s</strong> &nbsp;|&nbsp;
+    Generated: <strong style="color:var(--text)">2026-05-23 03:22:42</strong>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="card">
+    <div class="label">Open Ports</div>
+    <div class="value">0</div>
+  </div>
+  <div class="card warn">
+    <div class="label">Banners Grabbed</div>
+    <div class="value">0</div>
+  </div>
+  <div class="card danger">
+    <div class="label">High-Risk Services</div>
+    <div class="value">0</div>
+  </div>
+  <div class="card">
+    <div class="label">Ports Scanned</div>
+    <div class="value">8</div>
+  </div>
+</div>
+
+<section>
+  <h2>Open Ports &amp; Banners</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Port</th>
+        <th>State</th>
+        <th>Service</th>
+        <th>Risk</th>
+        <th>Banner / Response</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan='5' style='color:var(--dim);text-align:center'>No open ports found</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>Detected Services</h2>
+  <div style="padding:.5rem 0">
+    <span style='color:var(--dim)'>None detected</span>
+  </div>
+</section>
+
+<section>
+  <h2>Raw JSON Data</h2>
+  <pre style="background:var(--surface);border:1px solid var(--border);padding:1.2rem;
+              border-radius:2px;font-size:.72rem;overflow-x:auto;color:var(--dim)">{
+  "target": "127.0.0.1",
+  "ip": "127.0.0.1",
+  "hostname": "localhost",
+  "os_guess": null,
+  "timestamp": "2026-05-23 03:22:42",
+  "duration": 0.0,
+  "ports_scanned": 8,
+  "open_ports": []
+}</pre>
+</section>
+
+<footer>
+  net_recon.py &mdash; For authorised lab use only &mdash; Not for use on systems without explicit permission
+</footer>
+
+</body>
+</html>
